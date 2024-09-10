@@ -14,8 +14,8 @@ java -version
 ## Step 2: To configure Jenkins before starting it, you may need to make changes to Jenkins configuration files or service files.
 ```
 cd /etc/systemd/system/multi-user.target.wants/
+sudo vim jenkins.service
 ```
-jenkins.service
 
 ```
 Environment="JENKINS_LISTEN_ADDRESS=127.0.0.1"
