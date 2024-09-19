@@ -154,7 +154,7 @@ docker:x:988:jenkins
 su - jenkins
 ssh-keygen
 ```
-## Set Up JenkisAgent
+## Step 6: Set Up JenkisAgent
 ```
 sudo apt update && apt upgrade -y
 sudo apt install default-jdk
@@ -177,5 +177,11 @@ vim authorized_keys
 cd ../
 chown -R www-data: www/
 chmod 600 www/.ssh/authorized_keys
+cd 
+git clone git@github.com:annasever/jenkins_project.git
+cd jenkins_project.git/
+vim Jenkinsfile
+-----------------------------------------------------------------------------------------------------------------------------------------------------
 
+-----------------------------------------------------------------------------------------------------------------------------------------------------
 ```
