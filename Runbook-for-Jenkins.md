@@ -34,7 +34,7 @@ systemctl enable jenkins
 apt install nginx -y 
 cd /etc/nginx/sites-available/
 vim jenkins
-----------------------------------------------------
+---------------------------------------------------------------------------------------------------------------------------------------------------------
 upstream jenkins {
   keepalive 32; # keepalive connections
   server 127.0.0.1:8080; # jenkins ip and port
@@ -106,5 +106,22 @@ server {
   }
 
 }
-
+-----------------------------------------------------------------------------------------------------------------------------------------------------
+cd ../sites-enabled/
+ln -s ../sites-available/jenkins .
+nginx -t
+service nginx restart
+```
+## Step 4: Configure SSL Certificate with Certbot
+```
+usermod -aG jenkins www-data
+snap install --classic certbot
+certbot --nginx
+vim /etc/nginx/sites-enabled/jenkins
+----------------------------------------------
+listen 443 ssl http2; #managed by Certbot
+----------------------------------------------
+nginx -t
+systemctl daemon-reload 
+service nginx restart
 ```
