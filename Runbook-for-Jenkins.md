@@ -1,5 +1,6 @@
 # Jenkins Project Setup Runbook
 
+## Set Up Jenkis Controller
 ## Step 1: Install Jenkins by following the instructions for the Long Term Support (LTS) release available at [Jenkins](https://www.jenkins.io/doc/book/installing/linux/#debianubuntu) for Debian/Ubuntu.
 ```
 sudo wget -O /usr/share/keyrings/jenkins-keyring.asc https://pkg.jenkins.io/debian-stable/jenkins.io-2023.key
@@ -150,4 +151,31 @@ vim /etc/group
 ----------------------------------------------
 docker:x:988:jenkins
 ----------------------------------------------
+su - jenkins
+ssh-keygen
+```
+## Set Up JenkisAgent
+```
+sudo apt update && apt upgrade -y
+sudo apt install default-jdk
+sudo apt install nginx -y
+sudo apt install openjdk-17-jdk -y
+cd /var
+mkdir /opt/jenkins
+chown www-data: /opt/jenkins
+vim /etc/passwd
+----------------------------------------------
+www-data:x:33:33:www-data:/var/www:/bin/bash
+----------------------------------------------
+cd /var/
+mkdir www
+chown www-data: www/
+cd www/
+mkdir .ssh
+cd .ssh/
+vim authorized_keys
+cd ../
+chown -R www-data: www/
+chmod 600 www/.ssh/authorized_keys
+
 ```
