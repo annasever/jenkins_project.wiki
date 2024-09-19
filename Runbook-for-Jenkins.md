@@ -182,7 +182,8 @@ chown -R www-data: www/
 chmod 600 www/.ssh/authorized_keys
 ```
 ```
-cd 
+cd
+docker login -u annasever
 git clone git@github.com:annasever/jenkins_project.git
 cd jenkins_project.git/
 vim Jenkinsfile
