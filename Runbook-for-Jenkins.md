@@ -180,6 +180,8 @@ add pub key from jenkins user (jenkins controller)
 cd ../
 chown -R www-data: www/
 chmod 600 www/.ssh/authorized_keys
+```
+```
 cd 
 git clone git@github.com:annasever/jenkins_project.git
 cd jenkins_project.git/
